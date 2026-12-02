@@ -26,7 +26,7 @@ context('Management Information', () => {
 
       // And the form should be populated with default values
       const today = new Date()
-      const todayString = `${today.getDate()}/${today.getMonth() + 1}/${today.getFullYear()}`
+      const todayString = today.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' })
       page.form.fromField.shouldHaveValue(todayString)
       page.form.toField.shouldHaveValue(todayString)
       page.form.policeForceAreaField.shouldHaveValue('')
