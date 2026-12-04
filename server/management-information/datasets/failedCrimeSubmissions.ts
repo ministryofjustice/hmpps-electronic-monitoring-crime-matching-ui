@@ -2,7 +2,7 @@ import { asSystem } from '@ministryofjustice/hmpps-rest-client'
 import { Dataset, DatasetColumn, DatasetFilter, type DatasetQuery, DatasetResult } from '../dataset'
 import CrimeMatchingClient from '../../data/crimeMatchingClient'
 import { failedCrimeSubmissionsDatasetSchema } from '../schemas/failedCrimeSubmissionsDataset'
-import { previousMonthQuery } from '../datasetDefaultQueries'
+import DatasetDefaultQueries from '../datasetDefaultQueries'
 
 class FailedCrimeSubmissions implements Dataset {
   constructor(private readonly crimeMatchingApiClient: CrimeMatchingClient) {}
@@ -20,7 +20,7 @@ class FailedCrimeSubmissions implements Dataset {
     { key: 'failureCount', heading: 'Failure count', format: 'numeric' },
   ]
 
-  defaultQuery = previousMonthQuery
+  readonly defaultQuery = DatasetDefaultQueries.previousMonth
 
   async retrieve(username: string, query: DatasetQuery): Promise<DatasetResult> {
     const response = await this.crimeMatchingApiClient.getDataset(asSystem(username), this.id, query)

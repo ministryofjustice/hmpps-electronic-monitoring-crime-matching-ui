@@ -2,7 +2,7 @@ import { asSystem } from '@ministryofjustice/hmpps-rest-client'
 import { Dataset, DatasetColumn, DatasetFilter, DatasetQuery, DatasetResult } from '../dataset'
 import CrimeMatchingClient from '../../data/crimeMatchingClient'
 import { crimeMatchingResultSummaryDatasetSchema } from '../schemas/crimeMatchingResultSummaryDataset'
-import { currentDayQuery } from '../datasetDefaultQueries'
+import DatasetDefaultQueries from '../datasetDefaultQueries'
 
 class CrimeMatchingResultSummary implements Dataset {
   constructor(private readonly crimeMatchingApiClient: CrimeMatchingClient) {}
@@ -21,7 +21,7 @@ class CrimeMatchingResultSummary implements Dataset {
     { key: 'automatedMatches', heading: 'Automated matches', format: 'numeric' },
   ]
 
-  defaultQuery = currentDayQuery
+  readonly defaultQuery = DatasetDefaultQueries.currentDay
 
   async retrieve(username: string, query: DatasetQuery): Promise<DatasetResult> {
     const response = await this.crimeMatchingApiClient.getDataset(asSystem(username), this.id, query)
