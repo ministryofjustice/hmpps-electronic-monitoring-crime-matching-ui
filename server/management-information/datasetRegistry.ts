@@ -5,6 +5,7 @@ import ZeroPrecisionCrimeMatches from './datasets/zeroPrecisionCrimeMatches'
 import FailedCrimeSubmissions from './datasets/failedCrimeSubmissions'
 import CrimeMatchingResultSummary from './datasets/crimeMatchingResultSummary'
 import CrimeMatchingDetails from './datasets/crimeMatchingDetails'
+import ZeroReturnBatches from './datasets/zeroReturnBatches'
 
 class DatasetRegistry {
   private readonly datasets = new Map<string, Dataset>()
@@ -36,6 +37,7 @@ class DatasetRegistry {
       new CrimesSubmissionSummary(crimeMatchingApiClient),
       new FailedCrimeSubmissions(crimeMatchingApiClient),
       new ZeroPrecisionCrimeMatches(crimeMatchingApiClient),
+      new ZeroReturnBatches(crimeMatchingApiClient),
     ])
   }
 }

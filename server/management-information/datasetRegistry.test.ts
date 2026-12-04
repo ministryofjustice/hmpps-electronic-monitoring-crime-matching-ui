@@ -84,6 +84,7 @@ describe('DatasetRegistry', () => {
         'crimes-submission-summary',
         'failed-crime-submissions',
         'zero-precision-crime-matches',
+        'zero-return-batches',
       ])
     })
   })

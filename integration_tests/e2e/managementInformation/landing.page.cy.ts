@@ -38,6 +38,10 @@ context('Management Information', () => {
           text: 'Crime matches with zero-precision positions',
           link: '/management-information/zero-precision-crime-matches',
         },
+        {
+          text: 'Zero return batches',
+          link: '/management-information/zero-return-batches',
+        },
       ])
     })
   })
