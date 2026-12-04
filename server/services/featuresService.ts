@@ -40,6 +40,14 @@ class FeaturesService {
         description: 'View managers that can review and authorise proximity alerts.',
         permittedRoles: [ROLES.CRIME_MATCHING_HUB_MANAGER],
       },
+      {
+        id: 'view-management-information',
+        section: 'admin',
+        href: URLS.MANAGEMENT_INFORMATION.VIEW,
+        heading: 'Management information',
+        description: 'View management and reporting information',
+        permittedRoles: [ROLES.CRIME_MATCHING_HUB_MANAGER],
+      },
     ]
   }
 
