@@ -2,7 +2,7 @@ import { asSystem } from '@ministryofjustice/hmpps-rest-client'
 import type { Dataset, DatasetColumn, DatasetFilter, DatasetQuery, DatasetResult } from '../dataset'
 import CrimeMatchingClient from '../../data/crimeMatchingClient'
 import { zeroPrecisionCrimeMatchDatasetSchema } from '../schemas/zeroPrecisionCrimeMatchDataset'
-import { formatDateTime } from '../../utils/date'
+import DatasetDefaultQueries from '../datasetDefaultQueries'
 
 class ZeroPrecisionCrimeMatches implements Dataset {
   constructor(private readonly crimeMatchingApiClient: CrimeMatchingClient) {}
@@ -24,14 +24,7 @@ class ZeroPrecisionCrimeMatches implements Dataset {
     { key: 'zeroPrecisionPositionCount', heading: 'Zero-precision positions', format: 'numeric' },
   ]
 
-  defaultQuery = (): DatasetQuery => {
-    const today = formatDateTime(new Date().toISOString(), 'DD/MM/YYYY')
-
-    return {
-      from: today,
-      to: today,
-    }
-  }
+  readonly defaultQuery = DatasetDefaultQueries.currentDay
 
   async retrieve(username: string, query: DatasetQuery): Promise<DatasetResult> {
     const response = await this.crimeMatchingApiClient.getDataset(asSystem(username), this.id, query)

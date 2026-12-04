@@ -2,7 +2,6 @@ import { asSystem } from '@ministryofjustice/hmpps-rest-client'
 import CrimeMatchingClient from '../../data/crimeMatchingClient'
 import logger from '../../../logger'
 import CrimeMatchingDetails from './crimeMatchingDetails'
-import FailedCrimeSubmissions from './failedCrimeSubmissions'
 
 jest.mock('../../data/crimeMatchingClient')
 jest.mock('../../../logger')
@@ -132,7 +131,7 @@ describe('CrimeMatchingDetails', () => {
         jest.setSystemTime(new Date('2026-07-01T23:30:00Z'))
 
         try {
-          const dataset = new FailedCrimeSubmissions(mockRestClient)
+          const dataset = new CrimeMatchingDetails(mockRestClient)
 
           expect(dataset.defaultQuery()).toEqual({
             from: '01/06/2026',
