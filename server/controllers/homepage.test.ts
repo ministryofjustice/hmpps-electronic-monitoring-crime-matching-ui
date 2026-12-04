@@ -38,6 +38,13 @@ const manageAuthorisingManagersFeature = {
   id: 'view-hub-managers',
 }
 
+const managementInformationFeature = {
+  heading: 'Management information',
+  href: '/management-information',
+  description: 'View management and reporting information',
+  id: 'view-management-information',
+}
+
 describe('HomepageController', () => {
   const hmppsAuditClient = new HmppsAuditClient({
     queueUrl: '',
@@ -91,7 +98,7 @@ describe('HomepageController', () => {
       expect(res.render).toHaveBeenCalledWith('pages/index', {
         features: {
           caseworker: [createProximityAlertFeature, viewLocationDataFeature, viewPoliceDataFeature],
-          admin: [manageAuthorisingManagersFeature],
+          admin: [manageAuthorisingManagersFeature, managementInformationFeature],
         },
       })
       expect(next).not.toHaveBeenCalled()
